@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muneeza's Magical Birthday ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#ff6fae;--purple:#b58aff;--dark:#702c55}
+body{
+ font-family:Poppins,sans-serif;
+ background:linear-gradient(135deg,#ffe4f0,#f5e6ff,#fff0f5);
+ color:var(--dark);overflow-x:hidden;min-height:100vh
+}
+button{font-family:inherit;cursor:pointer}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400}
+h1{font-size:clamp(3rem,9vw,6rem)}
+h2{font-size:clamp(2.5rem,7vw,4.5rem)}
+p{line-height:1.9}
+.screen{
+ display:none;min-height:100vh;padding:85px 20px 50px;
+ text-align:center;position:relative;overflow:hidden;
+ animation:fade .7s ease
+}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.subtitle{max-width:650px;margin:15px auto 30px;color:#895b78;font-size:15px}
+.btn{
+ border:0;background:linear-gradient(135deg,#ff75ae,#b78aff);
+ color:white;padding:14px 27px;border-radius:50px;font-size:14px;
+ font-weight:600;box-shadow:0 8px 25px #e77dbb66;
+ transition:.3s;margin:8px
+}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.nav{
+ position:fixed;top:12px;left:50%;transform:translateX(-50%);
+ z-index:100;display:none;gap:5px;padding:8px;
+ background:#ffffffdb;backdrop-filter:blur(12px);
+ border-radius:50px;box-shadow:0 5px 25px #a85b8930;
+ max-width:96%;overflow-x:auto
+}
+.nav button{border:0;background:none;color:#9b5680;padding:9px 12px;border-radius:30px;white-space:nowrap;font-size:11px}
+.nav button.selected,.nav button:hover{background:#ffcae0;color:#762c58}
+
+/* SECRET LOCK */
+#lockScreen{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:20px;background:radial-gradient(circle at top,#fff,#ffe0f0 50%,#eadbff)
+}
+.lock-card{
+ width:min(440px,100%);background:#ffffffd9;padding:38px 25px;
+ border-radius:30px;box-shadow:0 15px 50px #c66d9d40;
+ border:2px solid white;text-align:center
+}
+.lock-icon{font-size:65px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.lock-card h1{color:#e94e98;font-size:55px}
+.code-input{
+ width:100%;padding:17px;border:2px solid #ffc2dc;
+ border-radius:15px;text-align:center;font-size:25px;
+ letter-spacing:10px;outline:none;margin:20px 0;color:#a34578
+}
+.code-input:focus{border-color:#ba86ed;box-shadow:0 0 15px #e6a5d0}
+#error{color:#e34c7d;min-height:25px;font-size:13px}
+
+/* HOME */
+.hero{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:75vh}
+.hero-card,.final-card{
+ background:#ffffffb8;padding:30px;border-radius:30px;
+ border:1px solid white;box-shadow:0 15px 50px #d77ba933;
+ max-width:650px;width:100%;margin:20px auto
+}
+.hero h1{color:#e94e98;text-shadow:0 5px 20px #f6a6cb}
+.hero .crown{font-size:55px;animation:bounce 2s infinite}
+
+/* BALLOONS */
+.balloon-area{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:20px;max-width:750px;margin:45px auto}
+.balloon{font-size:65px;background:none;border:0;animation:float 2.5s ease-in-out infinite}
+.balloon:nth-child(even){animation-delay:.8s}
+@keyframes float{50%{transform:translateY(-18px)}}
+.balloon.pop{animation:pop .35s forwards}
+@keyframes pop{to{transform:scale(2);opacity:0}}
+.message-box{
+ max-width:600px;min-height:120px;padding:30px;margin:20px auto;
+ background:#ffffffbd;border-radius:25px;box-shadow:0 10px 35px #c86f9d30;
+ display:flex;align-items:center;justify-content:center;font-size:17px;color:#9d4376
+}
+
+/* LETTERS */
+.letter{
+ background:linear-gradient(145deg,#fff,#fff0f6);border-radius:25px;
+ padding:30px;max-width:650px;margin:25px auto;
+ box-shadow:0 12px 35px #bb719933;border:1px solid white;transition:.4s
+}
+.letter:hover{transform:translateY(-5px)}
+.letter-icon{font-size:40px}
+.letter-text{display:none;margin-top:20px;color:#88516f}
+.letter.open .letter-text{display:block;animation:fade .8s}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;max-width:950px;margin:40px auto}
+.photo{background:white;padding:12px 12px 25px;border-radius:10px;box-shadow:0 10px 30px #b56e9630;transform:rotate(-2deg);transition:.4s}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo:hover{transform:rotate(0) scale(1.04)}
+.photo img{width:100%;height:260px;object-fit:cover;border-radius:5px;background:#ffe0ed}
+.photo p{font-family:'Great Vibes',cursive;font-size:27px;margin-top:10px;color:#d44d8c}
+
+/* CAKE CEREMONY */
+.ceremony-box{
+ max-width:650px;margin:25px auto;padding:25px 15px;
+ background:#ffffffa8;border:1px solid white;border-radius:30px;
+ box-shadow:0 12px 35px #c86f9d30
+}
+.character-stage{
+ min-height:190px;display:flex;align-items:center;justify-content:center;
+ gap:15px;flex-wrap:wrap
+}
+.doll{
+ font-size:100px;display:inline-block;filter:drop-shadow(0 10px 10px #c57aa044);
+ animation:dollBounce 2s infinite
+}
+@keyframes dollBounce{50%{transform:translateY(-8px)}}
+.muneeza-img.blow{animation:blow .8s ease-in-out}
+@keyframes blow{0%,100%{transform:scale(1)}35%{transform:translateX(12px) scale(1.1)}}
+.blow-air{
+ font-size:35px;opacity:0;position:absolute;transform:translateX(0);
+ pointer-events:none
+}
+.blow-air.active{animation:air .9s forwards}
+@keyframes air{0%{opacity:0;transform:translateX(-10px) scale(.5)}50%{opacity:1}100%{opacity:0;transform:translateX(140px) scale(1.5)}}
+
+.cake-area{margin:25px auto 10px;position:relative;width:300px;height:220px}
+.candles{
+ position:absolute;top:5px;left:0;width:100%;
+ display:flex;justify-content:center;flex-wrap:wrap;gap:4px;z-index:4
+}
+.candle{
+ width:8px;height:32px;
+ background:repeating-linear-gradient(45deg,#fff,#fff 4px,#ff80b3 4px,#ff80b3 8px);
+ border-radius:3px;position:relative
+}
+.flame{
+ position:absolute;width:10px;height:15px;
+ background:radial-gradient(#fff7a0,#ff9e27);border-radius:50%;
+ top:-15px;left:-1px;box-shadow:0 0 12px #ffab3d;
+ animation:flicker .4s infinite alternate
+}
+@keyframes flicker{to{transform:scale(.8) rotate(8deg)}}
+.cake{
+ position:absolute;bottom:20px;left:25px;width:250px;height:130px;
+ background:linear-gradient(#ffb4d2 0 22%,#e875ad 22% 100%);
+ border-radius:20px 20px 15px 15px;
+ box-shadow:0 15px 0 #c94f8b,0 22px 25px #9e4b7b55;
+ transition:1s;overflow:visible
+}
+.cake:before{
+ content:"";position:absolute;top:-20px;left:0;width:100%;height:35px;
+ background:#fff0f6;border-radius:50%;border-bottom:8px dotted #ff79ad
+}
+.cake:after{
+ content:"";position:absolute;top:0;left:0;width:100%;height:25px;
+ background:#fff0f6;border-radius:50%
+}
+.cake.cut .cake-left{transform:translateX(-35px) rotate(-8deg)}
+.cake.cut .cake-right{transform:translateX(35px) rotate(8deg)}
+.cake-pieces{position:absolute;inset:0;pointer-events:none}
+.cake-left,.cake-right{
+ position:absolute;top:0;width:50%;height:100%;background:transparent;
+ transition:1s
+}
+.cake-left{left:0}.cake-right{right:0}
+.cake.cut .cake{transform:scale(.95)}
+.cake-label{position:absolute;z-index:5;top:53px;width:100%;font-size:18px;color:white;font-weight:600}
+.smoke{
+ position:absolute;top:-22px;left:50%;font-size:25px;
+ opacity:0;pointer-events:none
+}
+.smoke.show{animation:smokeUp 2.5s ease-out forwards}
+@keyframes smokeUp{
+ 0%{opacity:0;transform:translate(-50%,0) scale(.5)}
+ 30%{opacity:.7}
+ 100%{opacity:0;transform:translate(-50%,-75px) scale(2)}
+}
+#girlStage{display:none}
+#girlStage.show{display:block;animation:fade 1s}
+.girl{
+ font-size:110px;display:inline-block;animation:girlArrive 1.2s ease-out;
+ filter:drop-shadow(0 8px 12px #c57aa044)
+}
+@keyframes girlArrive{from{transform:translateX(150px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+.girl-name{
+ font-family:'Great Vibes',cursive;font-size:40px;color:#e94e98;margin-top:5px
+}
+.cut-knife{font-size:55px;display:inline-block;transition:.8s}
+.cut-knife.moving{transform:rotate(-65deg) translate(-30px,25px)}
+#cutResult{display:none;font-size:24px;color:#d94f91;margin:20px auto;animation:fade 1s}
+
+/* FINAL */
+.final-love{font-family:'Great Vibes',cursive;font-size:clamp(3rem,10vw,6rem);color:#e84996;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.05);text-shadow:0 0 30px #ff7eb7}}
+.heart{position:fixed;pointer-events:none;z-index:1;animation:heartFloat 5s linear forwards}
+@keyframes heartFloat{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.confetti{position:fixed;top:-20px;z-index:200;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.music-btn{
+ position:fixed;bottom:18px;right:15px;z-index:150;
+ border:0;background:#fff;padding:12px 17px;border-radius:30px;
+ box-shadow:0 5px 20px #ad6a9433;color:#a13d78;font-weight:600;display:none
+}
+footer{text-align:center;padding:25px;color:#b16a91;font-size:13px}
+
+
+/* Masha's guided birthday journey */
+.stage-panel{display:none;max-width:900px;margin:22px auto;padding:25px 18px;background:#ffffffd9;border:1px solid #fff;border-radius:30px;box-shadow:0 15px 45px #9b315533;animation:fade .7s}
+.stage-panel.active-stage{display:block}
+.masha-img{width:190px;height:230px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 12px #5d244455);animation:dollBounce 2s infinite}
+.muneeza-img{width:180px;height:190px;object-fit:contain;filter:drop-shadow(0 12px 12px #5d244455);animation:girlArrive 1s ease-out}
+.speech{max-width:650px;margin:12px auto 20px;padding:18px 22px;border-radius:22px;background:#fff0f6;border:2px solid #ffc0d9;color:#85365e;font-size:16px;line-height:1.8;position:relative}
+.speech:after{content:'♥';position:absolute;right:15px;bottom:-18px;color:#ff78ad;font-size:24px}
+.birthday-room{position:relative;overflow:hidden;min-height:520px;padding:28px 15px 35px;border:9px solid #29141e;border-radius:20px;background:radial-gradient(ellipse at 50% 25%,#51263c 0,#1c101d 72%);box-shadow:inset 0 0 80px #0009,0 15px 35px #32101f55;color:white}
+.room-ceiling{position:absolute;top:0;left:0;width:100%;height:9px;background:linear-gradient(90deg,#e33b62,#f9b2c8,#e33b62)}
+.room-sign{position:relative;z-index:2;margin:24px auto 22px;padding:12px 22px;width:max-content;max-width:95%;font-family:'Great Vibes',cursive;font-size:clamp(34px,7vw,60px);color:#ffe4a8;text-shadow:0 0 8px #ff4d8a,0 0 22px #ff4d8a,0 0 35px #ffc0d9;border:2px solid #e9b6c9;border-radius:18px;background:#210d1dbb}
+.room-balloons{font-size:clamp(28px,5vw,48px);letter-spacing:8px;line-height:1.8;text-shadow:0 5px 15px #000}
+.photo-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:720px;margin:25px auto;padding:15px;background:#321522;border:3px solid #b9855a;border-radius:12px;box-shadow:0 0 25px #ff9eb966}
+.room-frame{background:#f7e8d1;padding:7px 7px 10px;border:5px ridge #d9ad6b;box-shadow:0 5px 12px #0009;transform:rotate(-2deg)}
+.room-frame:nth-child(even){transform:rotate(2deg)}
+.room-frame img{display:block;width:100%;height:125px;object-fit:cover;background:#f3b5ca}
+.room-frame span{display:block;color:#66334b;font-family:'Great Vibes',cursive;font-size:20px;margin-top:5px}
+.room-floor{height:45px;margin:20px -15px -35px;background:repeating-linear-gradient(90deg,#3b172a 0 40px,#572238 40px 80px);border-top:5px solid #c28a65}
+.room-caption{font-size:13px;color:#ffd8e7;margin-top:12px}
+.ceremony-grid{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+.cake-label{top:45px;font-size:17px;line-height:1.35;text-shadow:0 2px 5px #9a3155}
+.cake.cut{transform:scale(.92) rotate(-2deg);filter:brightness(1.08)}
+@media(max-width:600px){.photo-wall{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}.room-frame img{height:105px}.birthday-room{min-height:480px;padding-left:8px;padding-right:8px}.masha-img{width:155px;height:195px}}
+
+@media(max-width:600px){
+ .nav{gap:0}.nav button{padding:8px 9px;font-size:10px}
+ .screen{padding:85px 13px 35px}
+ .hero-card{padding:22px}
+ .balloon{font-size:48px}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .photo img{height:180px}
+ .cake-area{transform:scale(.9);transform-origin:top center;margin-bottom:0}
+ .lock-card{padding:30px 20px}
+}
+
+/* ENVELOPE SURPRISE */
+.envelope-scene{
+  width:min(520px,94vw);min-height:520px;margin:35px auto 20px;
+  display:flex;align-items:center;justify-content:center;position:relative;
+  perspective:1200px;padding:20px 0 35px;
+}
+.envelope{
+  width:min(440px,88vw);height:285px;position:absolute;bottom:35px;
+  cursor:pointer;filter:drop-shadow(0 18px 22px #a84c7938);
+  transition:transform .5s ease;
+}
+.envelope:hover{transform:translateY(-7px)}
+.envelope-back{
+  position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(145deg,#ffd4e6,#f5a9cb);
+  border:2px solid #fff7fb;
+}
+.envelope-front{
+  position:absolute;inset:0;z-index:4;
+  background:linear-gradient(145deg,#ffb8d5,#f28db9);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  border-radius:0 0 18px 18px;
+}
+.envelope-side{
+  position:absolute;inset:0;z-index:3;
+  background:linear-gradient(135deg,#ffd0e3,#f7a0c4);
+  clip-path:polygon(0 0,50% 58%,0 100%);
+  border-radius:18px 0 0 18px;
+}
+.envelope-side.right{
+  clip-path:polygon(100% 0,50% 58%,100% 100%);
+  border-radius:0 18px 18px 0;
+}
+.envelope-flap{
+  position:absolute;inset:0 0 auto;height:66%;z-index:5;
+  transform-origin:top center;transform:rotateX(0deg);
+  transition:transform .85s ease;backface-visibility:hidden;
+  background:linear-gradient(145deg,#ffe4ef,#f8b4d0);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.envelope-seal{
+  position:absolute;z-index:7;left:50%;top:48%;transform:translate(-50%,-50%);
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  color:white;font-size:28px;background:linear-gradient(135deg,#d94b8d,#a94d9d);
+  border:3px solid #ffeaf3;box-shadow:0 5px 14px #9c376b55;
+  transition:opacity .3s;
+}
+.envelope-hint{
+  position:absolute;z-index:8;left:0;right:0;bottom:-43px;
+  color:#a64c7c;font-weight:600;font-size:14px;
+}
+.letter-card{
+  position:relative;z-index:2;width:min(410px,82vw);min-height:420px;
+  padding:32px 25px 28px;margin:0 auto 120px;
+  border-radius:22px;background:linear-gradient(150deg,#fffdfd,#fff0f6);
+  border:2px solid #fff;box-shadow:0 14px 38px #a84c7930;
+  opacity:0;transform:translateY(165px) scale(.78);
+  pointer-events:none;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s;
+}
+.letter-card h2{font-size:clamp(2.5rem,8vw,3.6rem);color:#e84996;margin:8px 0}
+.letter-card .final-love{font-size:clamp(2.5rem,8vw,4rem);line-height:1.15}
+.letter-card p{font-size:14px;color:#895b78;margin:15px auto}
+.envelope-scene.opened .envelope-flap{transform:rotateX(180deg);z-index:1}
+.envelope-scene.opened .envelope-seal{opacity:0}
+.envelope-scene.opened .letter-card{
+  opacity:1;transform:translateY(-5px) scale(1);pointer-events:auto;
+}
+.envelope-scene.opened .envelope{transform:translateY(165px) scale(.96);opacity:.92}
+.envelope-open-btn{position:relative;z-index:10;margin-top:0}
+@media(max-width:480px){
+ .envelope-scene{min-height:490px}
+ .envelope{height:245px}
+ .letter-card{min-height:400px;padding:25px 18px;margin-bottom:100px}
+ .envelope-scene.opened .envelope{transform:translateY(150px) scale(.94)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<section id="lockScreen">
+ <div class="lock-card">
+  <div class="lock-icon">🔐💗</div>
+  <h1>Wait Princess!</h1>
+  <p style="margin:12px 0;color:#976080">
+   A magical surprise is waiting for you.<br>
+   Enter your secret birthday code! 🎀
+  </p>
+  <input id="secretCode" class="code-input" type="password"
+   maxlength="4" inputmode="numeric" placeholder="••••"
+   aria-label="Secret birthday code">
+  <div id="error"></div>
+  <button class="btn" onclick="unlock()">Unlock My Surprise ❤️</button>
+  <p style="font-size:12px;margin-top:15px">Only my special princess knows the secret! 🦋</p>
+ </div>
+</section>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="navigation">
+ <button class="selected" onclick="showPage('home',this)">🏠 Home</button>
+ <button onclick="showPage('balloons',this)">🎈 Balloons</button>
+ <button onclick="showPage('letters',this)">💌 Letters</button>
+ <button onclick="showPage('gallery',this)">📸 Photos</button>
+ <button onclick="showPage('cakePage',this)">🎂 Cake</button>
+ <button onclick="showPage('final',this)">❤️ Surprise</button>
+</nav>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Music ON</button>
+
+<!-- HOME -->
+<section class="screen" id="home">
+ <div class="hero">
+  <div class="crown">👑</div>
+  <div class="hero-card">
+   <p>✨ A SPECIAL DAY FOR A SPECIAL PERSON ✨</p>
+   <h1>Happy Birthday</h1>
+   <h1>Muneeza😭🎀</h1>
+   <p class="subtitle">To the most beautiful princess in my world. Today is all about you, your smile, and the happiness you bring into my life.</p>
+   <p style="font-size:45px">🎀 🌸 🦋</p>
+   <h2 style="font-size:35px;color:#e94e98">17th Birthday</h2>
+   <p>27 December</p>
+   <button class="btn" onclick="showPage('balloons')">Open Your Surprise 💝</button>
+  </div>
+ </div>
+</section>
+
+<!-- BALLOONS -->
+<section class="screen" id="balloons">
+ <h2>Pop Your Balloons 🎈</h2>
+ <p class="subtitle">Tap every balloon to discover a little surprise and a special message from my heart. ❤️</p>
+ <div class="balloon-area" id="balloonArea"></div>
+ <div class="message-box" id="balloonMessage">Tap a balloon to reveal your surprise! 💗</div>
+ <button class="btn" onclick="showPage('letters')">Next Surprise 💌</button>
+</section>
+
+<!-- LETTERS -->
+<section class="screen" id="letters">
+ <h2>Letters From My Heart 💌</h2>
+ <p class="subtitle">Some feelings are too beautiful to be expressed in just one sentence.</p>
+
+ <div class="letter" onclick="this.classList.toggle('open')">
+  <div class="letter-icon">💌</div><h3>To My Beautiful Princess</h3>
+  <p>Tap to open your letter ❤️</p>
+  <div class="letter-text">
+   My dearest Muneeza,<br><br>
+   Happy birthday meri jaan....🌷🎀 Aaj ka din mere liye bhi utna hi special hai jitna Tum ho🌈 Main bus itna kehna Chahta hoon ki tum meri life ka bahut Pyara hissa ho. Tumhare saath Baat karna, hasna our chhoti chhoti Baatein shere karna muje bahut achcha Lagta hai...🌷 Tumhari care karna our hamesha support dena dil.ko sukoon deta hai...
+
+😌❤️‍🩹🧿
+
+Luvvvvvvvvvvv youuuuuuuuuu sooooooooo muchhhhhhhh bacchaaaaaaaaaaa
+
+🌈🥳🍫🎉
+  </div>
+ </div>
+
+ <div class="letter" onclick="this.classList.toggle('open')">
+  <div class="letter-icon">🌷</div><h3>A Little Promise</h3>
+  <p>Tap to read your promise 🎈</p>
+  <div class="letter-text">
+Shaadi to tumse hi karuga meri  jaan humare rishte ko shaadi tak le jaane ki jimmedari merihogi,aur bas saath nibhane ki jimmedari tumhari honi chahiye, kyuki mujhe duniya ko dikhana hai ki har ladki ek jaisi nahi hoti.!! 🥺💔✨
+  </div>
+ </div>
+
+ <div class="letter" onclick="this.classList.toggle('open')">
+  <div class="letter-icon">🦋</div><h3>My Favourite Person</h3>
+  <p>Tap to open 💗</p>
+  <div class="letter-text">
+   -- ❤️✨ تم ، تمہاری آواز ، تمہارا وجود حتیٰ کہ تمہارا احساس بھی مجھے سکون دیتا ہ
+ایک ہی شخص پہ ختم ہو گئی محبت میری ❤️🖇️ وہ ایک ہی شخص میرے لیے کُل کائنات بن گیا 🌍 عام سا ہے سارا جہاں میرے لئیے فقط خاص ہو تم Tum jan ho meri
+
+کبھی تم نے محبت دیکھی ہے 👀❤️ میں نے دیکھی ہے 👀❤️ تمہارا چہرہ محبت ہے 😉✨🌈 تم نے کبھی محبت سنی ہے  میں نے سنی ہے 🤗😌💋 ہماری باتیں محبت ہیں
+نے کبھی محبت کو مسکراتے ہوئے دیکھا ہے 🥺 میں نے دیکھا ہے 😻🦋💋 تمہارا مسکرانا ہی محبت ہے 🌻 تم نے کبھی محبت محسوس کی ہے ❤️🙂 میں نے محبت محسوس کی ہے 🤗😍 تمہارا وجود محبت ہے 🥺
+تم نے کبھی محبت کی ہے ❤️🦋🟧✨❤️ میں نے محبت کی ہے 🌈❤️💋 تم ہی تو محبت ہو 👀🤗😍😘 میری جان میری 👻 زندگی میرا سکون 😻🦋🟧❤️✨🌻🌈 Tum jan ho meri
+🥺❤️🌈✨🦋 زمانہ کہتا ہے بڑی دلکش ہیں
+  </div>
+ </div>
+ <button class="btn" onclick="showPage('gallery')">See Our Pictures 📸</button>
+</section>
+
+<!-- GALLERY -->
+<section class="screen" id="gallery">
+ <h2>My Favourite Memories 📸</h2>
+ <p class="subtitle">Every picture holds a little piece of happiness. Add your favourite pictures below.</p>
+ <div class="gallery">
+  <div class="photo"><img src="muneeza.jpg" alt="Muneeza photo 1"><p>Mineeee❤️</p></div>
+  <div class="photo"><img src="muneeza3.jpg" alt="Muneeza photo 2"><p>My LifeLine 🌸</p></div>
+  <div class="photo"><img src="muneeza2.jpg" alt="Muneeza photo 3"><p>My Favourite Person 🦋</p></div>
+  <div class="photo"><img src="muneeza4.jpg" alt="Muneeza photo 4"><p>& Meri Begummmm😭💗</p></div>
+ </div>
+ <button class="btn" onclick="showPage('cakePage')">Let's Cut The Cake 🎂</button>
+</section>
+
+<!-- GUIDED BIRTHDAY ROOM + CAKE CEREMONY -->
+<section class="screen" id="cakePage">
+ <h2>A Little Birthday Adventure 🎀</h2>
+ <p class="subtitle">Masha has a very special surprise waiting for Muneeza!</p>
+
+ <div class="stage-panel active-stage" id="introStage">
+  <img class="masha-img" src="masha.webp" alt="Masha, your birthday guide">
+  <div class="speech" id="introSpeech">Hello, Muneeza! I have prepared a magical birthday surprise just for you. Are you ready to cut your birthday cake? 💗</div>
+  <button class="btn" onclick="enterBirthdayRoom()">Yes, I'm Ready! ✨</button>
+ </div>
+
+ <div class="stage-panel" id="roomStage">
+  <div class="birthday-room">
+   <div class="room-ceiling"></div>
+   <div class="room-balloons">🎈 🖤 🎈 ❤️ 🎈 🖤 🎈</div>
+   <div class="room-sign">Happy Birthday Begum</div>
+   <div class="room-balloons">❤️ 🎀 ✨ 🥀 ✨ 🎀 ❤️</div>
+   <div class="photo-wall">
+    <div class="room-frame"><img src="red1.jpg" alt="Muneeza memory 1"><span>Meri Jawnn💋</span></div>
+    <div class="room-frame"><img src="sliver1.jpg" alt="Muneeza memory 2"><span>Madam G👀</span></div>
+    <div class="room-frame"><img src="hair1.jpg" alt="Muneeza memory 3"><span>Motharma🦋</span></div>
+    <div class="room-frame"><img src="muneeza1.jpg" alt="Muneeza memory 4"><span>Begummmm😭</span></div>
+   </div>
+   <div class="room-balloons">🖤 ❤️ 🎈 ❤️ 🖤</div>
+   <div class="room-floor"></div>
+  </div>
+  <img class="masha-img" style="height:155px;margin-top:12px" src="masha.webp" alt="Masha">
+  <div class="speech">Welcome to your birthday room, Begum! Look at all these decorations and your lovely pictures. This room is all yours! ❤️</div>
+  <button class="btn" onclick="goToCakeCeremony()">Let's Meet the Birthday Princess 🎂</button>
+ </div>
+
+ <div class="stage-panel" id="ceremonyStage">
+  <div class="ceremony-box">
+   <img class="masha-img" style="height:150px" src="masha.webp" alt="Masha">
+   <div class="speech">And now, it's time for the most special moment! Muneeza, make a beautiful wish and blow out all 17 candles! 🥳</div>
+   <h3 style="color:#d95798">Make a Wish, Muneeza! ✨</h3>
+   <div class="ceremony-grid">
+    <img class="muneeza-img" src="dpc.webp" alt="Muneeza's birthday character">
+    <div class="cake-area">
+     <div class="candles" id="candles"></div>
+     <div class="cake" id="cake"><div class="cake-label">Happy Birthday<br>Muneeza<br>17 ❤️</div></div>
+     <div class="smoke" id="smoke">☁️ ☁️ ☁️</div>
+    </div>
+   </div>
+   <div class="blow-air" id="air">💨💨💨</div>
+   <p id="dollText">Muneeza is ready to make her birthday wish! 💗</p>
+   <button class="btn" id="blowBtn" onclick="blowCandles()">Muneeza, Blow the Candles! 💨</button>
+   <div id="girlStage">
+    <div class="girl-name">Our Birthday Princess, Muneeza ❤️</div>
+    <div class="speech">Yay! Your wish is in the stars. Now let's cut your beautiful birthday cake! 🎂</div>
+    <div class="cut-knife" id="cutKnife">🔪</div>
+    <button class="btn" id="realCutBtn" onclick="girlCutsCake()">Cut Your Birthday Cake! 🎂</button>
+   </div>
+   <div id="cutResult">🎉 HAPPY 17TH BIRTHDAY, MUNEEZA! 🎉<p style="font-size:15px;margin-top:10px">Happy Birthday, Begum! May your life always sparkle with love and happiness. ❤️</p></div>
+  </div>
+ </div>
+ <button class="btn" onclick="showPage('final')">One Last Surprise 💝</button>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="screen" id="final">
+ <h2 style="color:#e84996">A Little Surprise For You 💌</h2>
+ <p class="subtitle">Someone has sent you a very special birthday letter...</p>
+
+ <div class="envelope-scene" id="envelopeScene">
+  <div class="letter-card" id="surpriseLetter">
+   <div style="font-size:42px">👑 💗 👑</div>
+   <h2>Meri Begum, Meri Cutiee</h2>
+   <div class="final-love">Ummmmhhaaaa💋💋💋💋</div>
+   <p>
+    Happy birthday meri jaan❤️ Allah bless uhhh Allah apko khusiyon se nawaze 😊Allah apki har dua qubool kare ✨thank uhhh so much for come in my life🌸 uhhh are the best person in my life😍i can't live without you never leave me ❤️my hearts beats for uh my handsome ayu🌼 bass ek wada karo jo tumne mera haath pakda hai usse kabhi chhodna mat🥰hamesha khush raho bas yahi dua hai meri 😊i wish that we are together forever❣️ i still loving uhh❤️uha are my favorite baby🥀 and i always love uhhh meri jaan❣️ than uh for give this happiness ✨........ Duriyo ke hone se koi fark nahi padhta ........ ❤️ Aap kal bhi mere the or aj bhi mere ho........ 😇 Ap ho to ham hai.. Ap nahi to ham bhi kuch nahi✨🥰ap hamari zindagi ka vo ehsas ho jinhe ham yad karke muskurate hai😊ap hamari zindegi me hamesha rehna bas yahi dua hai✨ I really love uhhhhhhhhh meri jaannnnnnnn🥰 🔗enjoy your day🌸once again I wish uhh happyyyyy birthday my patner🎂🎂🎉
+   </p>
+   <div style="font-size:35px">🌹 🦋 🎀 🌸</div>
+  </div>
+
+  <div class="envelope" id="birthdayEnvelope" role="button" tabindex="0"
+       aria-label="Open your birthday letter" onclick="openBirthdayEnvelope()"
+       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBirthdayEnvelope()}">
+   <div class="envelope-back"></div>
+   <div class="envelope-side"></div>
+   <div class="envelope-side right"></div>
+   <div class="envelope-front"></div>
+   <div class="envelope-flap"></div>
+   <div class="envelope-seal">♥</div>
+   <div class="envelope-hint">Tap to open your letter ✨</div>
+  </div>
+ </div>
+
+ <button type="button" class="btn envelope-open-btn" id="openLetterBtn" onclick="openBirthdayEnvelope()">Open My Letter 💌</button>
+ <div style="margin-top:22px">
+  <button class="btn" onclick="celebrate()">Celebrate Again 🎉</button>
+  <button class="btn" onclick="showPage('home')">Replay From Start ↻</button>
+ </div>
+</section>
+
+<footer>Made with endless love for Muneeza ❤️ | 27 December</footer>
+
+<script>
+// ==============================
+// 1. SECRET PASSWORD
+// ==============================
+
+let unlocked=false;
+
+function unlock(){
+ const code=document.getElementById('secretCode').value;
+ const error=document.getElementById('error');
+
+ if(code==='2009'){
+  unlocked=true;
+  document.getElementById('lockScreen').style.display='none';
+  document.getElementById('navigation').style.display='flex';
+  document.getElementById('musicBtn').style.display='block';
+  showPage('home');
+  startMusic();
+  celebrate();
+ }else{
+  error.textContent='Oops! Wrong code. Try again, princess! 💗';
+  document.getElementById('secretCode').value='';
+ }
+}
+
+document.getElementById('secretCode').addEventListener('keydown',e=>{
+ if(e.key==='Enter')unlock();
+});
+
+// ==============================
+// 2. BACKGROUND HAPPY BIRTHDAY MUSIC
+// Generated using Web Audio API
+// ==============================
+
+let audioContext=null;
+let musicTimer=null;
+let musicOn=false;
+let noteIndex=0;
+
+const melody=[
+ [392,0.4],[392,0.4],[440,0.8],[392,0.8],[523,0.8],[494,1.2],
+ [392,0.4],[392,0.4],[440,0.8],[392,0.8],[587,0.8],[523,1.2],
+ [392,0.4],[392,0.4],[784,0.8],[659,0.8],[523,0.8],[494,0.8],[440,1.2],
+ [698,0.4],[698,0.4],[659,0.8],[523,0.8],[587,0.8],[523,1.4]
+];
+
+function playNote(freq,duration){
+ if(!audioContext||!musicOn)return;
+ const oscillator=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+
+ oscillator.type='sine';
+ oscillator.frequency.value=freq;
+ gain.gain.setValueAtTime(0,audioContext.currentTime);
+ gain.gain.linearRampToValueAtTime(.12,audioContext.currentTime+.04);
+ gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+
+ oscillator.connect(gain);
+ gain.connect(audioContext.destination);
+ oscillator.start();
+ oscillator.stop(audioContext.currentTime+duration+.05);
+}
+
+function startMusic(){
+ if(!audioContext){
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ audioContext.resume();
+ musicOn=true;
+ noteIndex=0;
+
+ function nextNote(){
+  if(!musicOn)return;
+  const [freq,duration]=melody[noteIndex];
+  playNote(freq,duration*.85);
+  noteIndex=(noteIndex+1)%melody.length;
+  musicTimer=setTimeout(nextNote,duration*650);
+ }
+
+ nextNote();
+ document.getElementById('musicBtn').textContent='🎵 Music ON';
+}
+
+function stopMusic(){
+ musicOn=false;
+ clearTimeout(musicTimer);
+ document.getElementById('musicBtn').textContent='🔇 Music OFF';
+}
+
+function toggleMusic(){
+ if(musicOn)stopMusic();
+ else startMusic();
+}
+
+// ==============================
+// 3. PAGE NAVIGATION
+// ==============================
+
+function openBirthdayEnvelope(){
+ const scene=document.getElementById('envelopeScene');
+ if(!scene) return;
+ if(scene.classList.contains('opened')) return;
+ scene.classList.add('opened');
+ const btn=document.getElementById('openLetterBtn');
+ if(btn){
+  btn.textContent='Your Special Letter Is Open ❤️';
+  btn.disabled=true;
+ }
+ if(typeof confetti==='function') confetti();
+}
+
+function showPage(id,button){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));
+
+ if(button)button.classList.add('selected');
+ else{
+  const b=[...document.querySelectorAll('.nav button')]
+   .find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));
+  if(b)b.classList.add('selected');
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ==============================
+// 4. BALLOON MESSAGES
+// ==============================
+
+const wishes=[
+ "You are the most beautiful blessing in my life. ❤️",
+ "May your smile shine brighter than all the stars. ✨",
+ "You deserve all the happiness in the universe. 🌸",
+ "Never stop dreaming, my beautiful princess. 🦋",
+ "I hope every day brings you a reason to smile. 💗",
+ "You are special today, tomorrow and always. 👑",
+ "Sending you a million hugs and kisses! 😘",
+ "Happy Birthday, my favourite person! 🎂"
+];
+
+const balloonArea=document.getElementById('balloonArea');
+
+wishes.forEach(wish=>{
+ const balloon=document.createElement('button');
+ balloon.className='balloon';
+ balloon.textContent='🎈';
+ balloon.setAttribute('aria-label','Pop balloon');
+
+ balloon.onclick=()=>{
+  if(balloon.classList.contains('pop'))return;
+  balloon.classList.add('pop');
+  document.getElementById('balloonMessage').innerHTML='💗 '+wish+' 💗';
+  confetti();
+  setTimeout(()=>balloon.remove(),350);
+ };
+ balloonArea.appendChild(balloon);
+});
+
+// ==============================
+// 5. MAKE 17 CANDLES
+// ==============================
+
+const candles=document.getElementById('candles');
+
+for(let i=0;i<17;i++){
+ const candle=document.createElement('div');
+ candle.className='candle';
+ candle.innerHTML='<div class="flame"></div>';
+ candles.appendChild(candle);
+}
+
+// ==============================
+// 6. DOLL BLOWS CANDLES
+// ==============================
+
+let candlesBlown=false;
+let cakeCut=false;
+
+function activateBirthdayStage(id){
+ document.querySelectorAll('#cakePage .stage-panel').forEach(stage=>stage.classList.remove('active-stage'));
+ document.getElementById(id).classList.add('active-stage');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function enterBirthdayRoom(){
+ activateBirthdayStage('roomStage');
+ confetti();
+}
+function goToCakeCeremony(){
+ activateBirthdayStage('ceremonyStage');
+}
+
+function blowCandles(){
+ if(candlesBlown)return;
+ candlesBlown=true;
+
+ const doll=document.querySelector('.muneeza-img');
+ const air=document.getElementById('air');
+
+ doll.classList.add('blow');
+ air.classList.add('active');
+
+ document.getElementById('dollText').textContent=
+  'Phewwww! The princess has blown all the candles! 💨';
+
+ // Extinguish all flames
+ setTimeout(()=>{
+  document.querySelectorAll('.flame').forEach(flame=>{
+   flame.style.display='none';
+  });
+
+  document.getElementById('smoke').classList.add('show');
+  confetti();
+
+  document.getElementById('blowBtn').textContent='Candles Blown! ❤️';
+  document.getElementById('blowBtn').disabled=true;
+
+  // Reveal Muneeza after candle blowing
+  setTimeout(()=>{
+   document.getElementById('girlStage').classList.add('show');
+  },1800);
+
+ },650);
+}
+
+// ==============================
+// 7. MUNEEZA CUTS THE CAKE
+// ==============================
+
+function girlCutsCake(){
+ if(!candlesBlown||cakeCut)return;
+ cakeCut=true;
+
+ const knife=document.getElementById('cutKnife');
+ knife.classList.add('moving');
+
+ document.getElementById('realCutBtn').disabled=true;
+ document.getElementById('realCutBtn').textContent='Cutting the cake... ❤️';
+
+ setTimeout(()=>{
+  document.getElementById('cake').classList.add('cut');
+  document.getElementById('cutResult').style.display='block';
+  document.getElementById('realCutBtn').textContent='Cake Cut Successfully! 🎂';
+  celebrate();
+ },850);
+}
+
+// ==============================
+// 8. CONFETTI
+// ==============================
+
+function confetti(){
+ const emojis=['💗','✨','🌸','💕','🎉','⭐','🎊'];
+
+ for(let i=0;i<45;i++){
+  const piece=document.createElement('div');
+  piece.className='confetti';
+  piece.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  piece.style.left=Math.random()*100+'vw';
+  piece.style.animationDuration=(2+Math.random()*3)+'s';
+  piece.style.fontSize=(12+Math.random()*15)+'px';
+  document.body.appendChild(piece);
+  setTimeout(()=>piece.remove(),5000);
+ }
+}
+
+function celebrate(){
+ for(let i=0;i<5;i++){
+  setTimeout(confetti,i*350);
+ }
+}
+
+// ==============================
+// 9. FLOATING HEARTS
+// ==============================
+
+function floatingHeart(){
+ const heart=document.createElement('div');
+ heart.className='heart';
+ heart.textContent=['❤️','💕','💗','💖','🌸'][Math.floor(Math.random()*5)];
+ heart.style.left=Math.random()*100+'vw';
+ heart.style.bottom='-30px';
+ heart.style.fontSize=(15+Math.random()*20)+'px';
+
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),5000);
+}
+
+setInterval(floatingHeart,700);
+</script>
+
+</body>
+</html>
